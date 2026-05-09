@@ -552,7 +552,7 @@ const r = await Op.race([slow, fast]).run();
 
 ## Webhook consumer example
 
-See `examples/webhook.ts` for a complete order webhook pipeline
+See `apps/examples/webhook.ts` for a complete order webhook pipeline
 that demonstrates:
 
 - input validation with typed domain errors
@@ -567,48 +567,48 @@ that demonstrates:
 Run the consumer-level checks:
 
 ```bash
-npm run examples:smoke:pack
+pnpm --filter @prodkit/op run examples:smoke:pack
 ```
 
 ## More examples
 
-- `examples/simple.ts`: minimal composition and typed error walkthrough.
-- `examples/smoke.ts`: consumer-level scenario assertions for simple + webhook flows.
+- `apps/examples/simple.ts`: minimal composition and typed error walkthrough.
+- `apps/examples/smoke.ts`: consumer-level scenario assertions for simple + webhook flows.
 
 ## Consumer smoke project
 
-`examples/` verifies this package the way a consumer would install and execute it.
+`apps/examples/` verifies this package the way a consumer would install and execute it.
 
 Prefer the tarball smoke test for release confidence (it validates the exact files that would be
 published):
 
 ```bash
-npm run examples:smoke:pack
+pnpm --filter @prodkit/op run examples:smoke:pack
 ```
 
 You can also validate alternative install paths:
 
 ```bash
 # install directly from GitHub repo
-npm run examples:smoke:github
+pnpm --filter @prodkit/op run examples:smoke:github
 
 # install from latest published npm package
-npm run examples:smoke:npm
+pnpm --filter @prodkit/op run examples:smoke:npm
 ```
 
 ## Scripts
 
 ```bash
-npm run check               # full quality gate (typecheck, lint, format, build, tests, smoke checks)
-npm run test                # vitest suite
-npm run typecheck           # TypeScript type validation
-npm run lint                # static lint checks
-npm run build               # package build
-npm run bench               # benchmark harness
-npm run examples:smoke:pack # consumer install smoke test from npm pack tarball
+pnpm run check                                  # full quality gate (typecheck, lint, format, build, tests, smoke checks)
+pnpm --filter @prodkit/op run test             # vitest suite
+pnpm --filter @prodkit/op run typecheck        # TypeScript type validation
+pnpm --filter @prodkit/op run lint             # static lint checks
+pnpm --filter @prodkit/op run build            # package build
+pnpm run bench                                  # benchmark harness
+pnpm --filter @prodkit/op run examples:smoke:pack # consumer install smoke test from npm pack tarball
 ```
 
-For benchmark baseline modes and contributor guidance, see `benchmarks/README.md`.
+For benchmark baseline modes and contributor guidance, see `apps/benchmarks/README.md`.
 
 ## Contributing
 
