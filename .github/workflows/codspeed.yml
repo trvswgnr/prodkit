@@ -14,7 +14,8 @@ permissions:
 jobs:
   benchmarks-simulation:
     name: benchmarks (simulation)
-    runs-on: ubuntu-latest
+    # The pinned CodSpeed runner has no simulation build for Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
