@@ -34,6 +34,7 @@ allowBuilds:
 overrides:
   axios: 1.20.0
   brace-expansion: 5.0.12
+  cross-spawn: 7.1.1
   follow-redirects: 1.16.2
   sharp: 0.35.5
   source-map-js: 1.2.2
@@ -42,6 +43,7 @@ overrides:
   vite: 8.1.6
   workerd: 1.20261027.1
   tsdown>unrun: 0.3.1
-  # GHSA-g3hv-75wg-m249: ESLint still requests vulnerable minimatch 10.x.
-  eslint>minimatch: 11.0.3
-  "@eslint/config-array>minimatch": 11.0.3
+  # Keep ESLint's minimatch dependency on the patched release.
+  eslint>minimatch: 11.0.10
+  "@eslint/config-array>minimatch": 11.0.10
+  ws: 8.23.0
