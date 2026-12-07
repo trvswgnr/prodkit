@@ -227,7 +227,7 @@ jobs:
           TYPESCRIPT_CLI: ${{ matrix.cli }}
         run: |
           pnpm --filter @prodkit/op-lint exec "${TYPESCRIPT_CLI}" --noEmit
-          pnpm --filter @prodkit/op-lint run test
+          pnpm --filter @prodkit/op-lint run test --typecheck.checker "$TYPESCRIPT_CLI"
 
   bundle-size:
     name: bundle size
